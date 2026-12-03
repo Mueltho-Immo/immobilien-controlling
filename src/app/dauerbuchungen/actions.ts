@@ -55,9 +55,13 @@ export async function dauerbuchungBeenden(formData: FormData) {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const id = String(formData.get("id") ?? "");
+   const id = String(formData.get("id") ?? "");
   const bis = String(formData.get("valid_to") ?? "");
-  if (!id || !bis) redirect("/dauerbuchungen?fehler=1");
+  const bestaetigt = String(formData.get("bestaetigt") ?? "");
+  if (!id || !bis || bestaetigt !== "ja") {
+    redirect("/dauerbuchungen?fehler=enddatum");
+  }
+
 
   const { error } = await supabase
     .from("recurring_costs")

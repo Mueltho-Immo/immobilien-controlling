@@ -72,8 +72,9 @@ export default async function Dauerbuchungen({
         )}
         {sp.fehler && (
           <p className="rounded-lg bg-red-50 border border-red-200 px-4 py-2 text-sm text-red-800">
-            Das hat nicht geklappt. Prüfe die Eingaben.
-            {sp.fehler !== "1" && sp.fehler !== "2" ? ` (${sp.fehler})` : ""}
+            {sp.fehler === "enddatum"
+              ? "Bitte ein Enddatum eintragen und das Kästchen bestätigen."
+              : "Das hat nicht geklappt. Prüfe die Eingaben."}
           </p>
         )}
 
@@ -126,7 +127,9 @@ export default async function Dauerbuchungen({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="block">
-                <span className="text-sm font-medium text-gray-700">Betrag monatlich (€)</span>
+                <span className="text-sm font-medium text-gray-700">
+                  Betrag monatlich (€)
+                </span>
                 <input
                   name="monthly_amount"
                   required
@@ -183,8 +186,8 @@ export default async function Dauerbuchungen({
           {liste && liste.length > 0 && (
             <ul className="divide-y divide-gray-100">
               {liste.map((r) => (
-                <li key={r.id} className="py-4 flex flex-wrap justify-between gap-4">
-                  <span>
+                <li key={r.id} className="py-4 space-y-3">
+                  <div>
                     <span className="block font-medium text-gray-900">{r.name}</span>
                     <span className="block text-sm text-gray-600">
                       {objektName.get(r.property_id) ?? "Objekt unbekannt"} ·{" "}
@@ -195,27 +198,47 @@ export default async function Dauerbuchungen({
                       {euro(Number(r.monthly_amount))} monatlich · ab {datum(r.valid_from)}
                       {r.valid_to ? ` · beendet am ${datum(r.valid_to)}` : ""}
                     </span>
-                  </span>
+                  </div>
 
                   {!r.valid_to ? (
-                    <form action={dauerbuchungBeenden} className="flex items-end gap-2">
+                    <form
+                      action={dauerbuchungBeenden}
+                      className="rounded-lg border border-amber-200 bg-amber-50 p-3 space-y-3"
+                    >
                       <input type="hidden" name="id" value={r.id} />
-                      <label className="block">
-                        <span className="block text-sm text-gray-700">Beenden am</span>
-                        <input
-                          type="date"
-                          name="valid_to"
-                          required
-                          defaultValue={heute}
-                          className="mt-1 rounded-lg border border-gray-300 px-3 py-2"
-                        />
-                      </label>
-                      <button
-                        type="submit"
-                        className="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900"
-                      >
-                        Beenden
-                      </button>
+                      <p className="text-xs text-amber-900">
+                        Beenden stoppt die automatischen Monatsbuchungen ab diesem
+                        Datum. Bereits gebuchte Monate bleiben erhalten.
+                      </p>
+                      <div className="flex flex-wrap items-end gap-3">
+                        <label className="block">
+                          <span className="block text-sm text-gray-700">
+                            Beenden am
+                          </span>
+                          <input
+                            type="date"
+                            name="valid_to"
+                            required
+                            className="mt-1 rounded-lg border border-gray-300 px-3 py-2"
+                          />
+                        </label>
+                        <label className="flex items-center gap-2 text-sm text-gray-800">
+                          <input
+                            type="checkbox"
+                            name="bestaetigt"
+                            value="ja"
+                            required
+                            className="size-4"
+                          />
+                          Ja, wirklich beenden
+                        </label>
+                        <button
+                          type="submit"
+                          className="rounded-lg border border-red-300 bg-white px-3 py-2 text-sm font-medium text-red-700"
+                        >
+                          Beenden
+                        </button>
+                      </div>
                     </form>
                   ) : (
                     <span className="text-sm text-gray-500">beendet</span>
