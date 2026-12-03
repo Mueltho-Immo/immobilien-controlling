@@ -107,7 +107,7 @@ export async function GET(request: Request) {
 
   const bk = wb.addWorksheet("Kosten");
   bk.columns = [
-    { header: "Rechnungsdatum", key: "datum", width: 16 },
+    { header: "Rechnungsdatum", key: "datum", width: 18 },
     { header: "Kategorie", key: "kat", width: 30 },
     { header: "Lieferant", key: "lief", width: 24 },
     { header: "Rechnungsnr.", key: "nr", width: 20 },
@@ -118,10 +118,10 @@ export async function GET(request: Request) {
     { header: "Brutto", key: "brutto", width: 14 },
     { header: "Tilgungsanteil", key: "tilg", width: 14 },
     { header: "Zahlung", key: "zahl", width: 12 },
-    { header: "Zahlungsdatum", key: "zdatum", width: 16 },
+    { header: "Zahlungsdatum", key: "zdatum", width: 18 },
     { header: "Dauerbuchung", key: "dauer", width: 13 },
     { header: "Status", key: "status", width: 12 },
-    { header: "Storniert am", key: "storno", width: 14 },
+    { header: "Storniert am", key: "storno", width: 16 },
     { header: "Stornogrund", key: "grund", width: 24 },
   ];
   if (kFehler) bk.addRow({ datum: "Fehler beim Laden: " + kFehler.message });
