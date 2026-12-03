@@ -16,12 +16,18 @@ export async function zahlungStornieren(formData: FormData) {
 
   const { data: p } = await supabase
     .from("rent_payments")
-    .select("organization_id, tenancy_id, year, month, due_date, amount, kind, notes")
+    .select(
+      "organization_id, tenancy_id, year, month, due_date, amount, kind, notes, auto_generated"
+    )
     .eq("id", id)
     .maybeSingle();
 
   if (!p || Number(p.amount) <= 0) {
-    redirect(`${back}&fehler=${encodeURIComponent("Nur positive Zahlungen können storniert werden.")}`);
+    redirect(
+      `${back}&fehler=${encodeURIComponent(
+        "Nur positive Zahlungen können storniert werden."
+      )}`
+    );
   }
 
   // Wurde schon storniert? (gleiche Notiz-Kennung)
@@ -34,7 +40,11 @@ export async function zahlungStornieren(formData: FormData) {
     .limit(1);
 
   if (schon && schon.length > 0) {
-    redirect(`${back}&fehler=${encodeURIComponent("Diese Zahlung wurde bereits storniert.")}`);
+    redirect(
+      `${back}&fehler=${encodeURIComponent(
+        "Diese Zahlung wurde bereits storniert."
+      )}`
+    );
   }
 
   const { error } = await supabase.from("rent_payments").insert({
@@ -52,6 +62,15 @@ export async function zahlungStornieren(formData: FormData) {
 
   if (error) {
     redirect(`${back}&fehler=${encodeURIComponent(error.message)}`);
+  }
+
+  // Automatisch erzeugte Zeile dauerhaft sperren, damit der Nachtlauf sie
+  // nicht erneut anlegt. Bei von Hand erfassten Zeilen passiert nichts.
+  if (p.auto_generated) {
+    await supabase
+      .from("rent_payments")
+      .update({ auto_blocked: true })
+      .eq("id", id);
   }
 
   revalidatePath("/mieten");

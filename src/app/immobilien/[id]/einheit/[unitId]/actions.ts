@@ -46,12 +46,11 @@ export async function vertragAnlegen(formData: FormData) {
   const beginn = text(formData.get("start_date"));
   const kaltmiete = zahl(formData.get("cold_rent"));
 
-    const basis = `/immobilien/${immobilieId}/einheit/${unitId}`;
+  const basis = `/immobilien/${immobilieId}/einheit/${unitId}`;
 
   function zurueck(fehler: string): never {
     redirect(basis + "?fehler=" + encodeURIComponent(fehler));
   }
-
 
   if (!unitId || !immobilieId) redirect("/");
   if (!mieterName) {
@@ -118,9 +117,11 @@ export async function vertragAnlegen(formData: FormData) {
 
     await supabase
       .from("tenancies")
-      .update({ status: "beendet", end_date: ende })
+      .update({ status: "beendet", end_date: ende, rent_automation: false })
       .eq("id", laufender.id);
   }
+
+  const automatisch = formData.get("rent_automation") === "on";
 
   const { error: vertragFehler } = await supabase.from("tenancies").insert({
     organization_id: orgId,
@@ -135,6 +136,8 @@ export async function vertragAnlegen(formData: FormData) {
     deposit_received: formData.get("deposit_received") === "on",
     handover_date: text(formData.get("handover_date")),
     status: "aktiv",
+    rent_automation: automatisch,
+    automation_from: automatisch ? beginnDatum : null,
   });
 
   if (vertragFehler) {

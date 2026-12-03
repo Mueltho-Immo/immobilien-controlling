@@ -44,7 +44,7 @@ export default async function EinheitSeite(props: {
   const { data: vertraege } = await supabase
     .from("tenancies")
     .select(
-      "id, start_date, end_date, cold_rent, service_charge_advance, deposit, deposit_received, status, handover_date, tenants(name, phone, email)"
+      "id, start_date, end_date, cold_rent, service_charge_advance, deposit, deposit_received, status, handover_date, rent_automation, automation_from, tenants(name, phone, email)"
     )
     .eq("unit_id", unitId)
     .order("start_date", { ascending: false });
@@ -103,6 +103,13 @@ export default async function EinheitSeite(props: {
                 label="Kaution eingegangen"
                 wert={aktiv.deposit_received ? "ja" : "nein"}
               />
+              <Zeile
+                label="Miete automatisch buchen"
+                wert={aktiv.rent_automation ? "ja" : "nein"}
+              />
+              {aktiv.rent_automation && aktiv.automation_from && (
+                <Zeile label="Automatik ab" wert={datum(aktiv.automation_from)} />
+              )}
             </dl>
           </section>
         ) : (
@@ -168,6 +175,11 @@ export default async function EinheitSeite(props: {
                 Kaution ist eingegangen
               </label>
             </div>
+
+            <label className="flex items-center gap-2 text-sm text-gray-700">
+              <input type="checkbox" name="rent_automation" defaultChecked={true} />
+              Mietzahlungen automatisch buchen
+            </label>
 
             <button
               type="submit"

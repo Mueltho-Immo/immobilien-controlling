@@ -12,6 +12,19 @@ function euro(wert: number | null) {
   });
 }
 
+const kacheln = [
+  { href: "/belege", titel: "Belege", text: "Hochladen, auslesen und buchen" },
+  { href: "/kosten", titel: "Kosten", text: "Alle Buchungen im Überblick" },
+  { href: "/dashboard", titel: "Dashboard", text: "Cashflow und Rendite" },
+  { href: "/mieten", titel: "Mieten", text: "Verträge und Zahlungen" },
+  {
+    href: "/dauerbuchungen",
+    titel: "Dauerbuchungen",
+    text: "Feste monatliche Posten",
+  },
+  { href: "/export", titel: "Excel-Export", text: "Eine Datei pro Objekt" },
+];
+
 export default async function Startseite() {
   const supabase = await createClient();
 
@@ -41,42 +54,20 @@ export default async function Startseite() {
           </form>
         </header>
 
-        <Link
-          href="/belege"
-          className="block rounded-2xl bg-white shadow p-4 text-center font-medium text-gray-900"
-        >
-          Belege hochladen und ansehen
-        </Link>
-        <Link
-          href="/kosten"
-          className="block rounded-2xl bg-white shadow p-4 text-center font-medium text-gray-900"
-        >
-          Kosten ansehen
-        </Link>
-        <Link
-          href="/dashboard"
-          className="block rounded-2xl bg-white shadow p-4 text-center font-medium text-gray-900"
-        >
-          Dashboard und Rendite
-        </Link>
-        <Link
-          href="/mieten"
-          className="block rounded-2xl bg-white shadow p-4 text-center font-medium text-gray-900"
-        >
-          Mieten und Zahlungen
-        </Link>
-        <Link
-          href="/dauerbuchungen"
-          className="block rounded-2xl bg-white shadow p-4 text-center font-medium text-gray-900"
-        >
-          Dauerbuchungen
-        </Link>
-        <Link
-          href="/export"
-          className="block rounded-2xl bg-white shadow p-4 text-center font-medium text-gray-900"
-        >
-          Excel-Export pro Objekt
-        </Link>
+        <section className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+          {kacheln.map((k) => (
+            <Link
+              key={k.href}
+              href={k.href}
+              className="flex flex-col justify-between rounded-2xl bg-white shadow p-5 min-h-28 hover:shadow-md transition-shadow"
+            >
+              <span className="text-base sm:text-lg font-semibold text-gray-900">
+                {k.titel}
+              </span>
+              <span className="mt-2 text-sm text-gray-600">{k.text}</span>
+            </Link>
+          ))}
+        </section>
 
         <section className="bg-white rounded-2xl shadow p-6">
           <div className="flex items-center justify-between mb-4">
