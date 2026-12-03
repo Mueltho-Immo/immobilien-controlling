@@ -71,6 +71,12 @@ export default async function Startseite() {
         >
           Dauerbuchungen
         </Link>
+        <Link
+          href="/export"
+          className="block rounded-2xl bg-white shadow p-4 text-center font-medium text-gray-900"
+        >
+          Excel-Export pro Objekt
+        </Link>
 
         <section className="bg-white rounded-2xl shadow p-6">
           <div className="flex items-center justify-between mb-4">
