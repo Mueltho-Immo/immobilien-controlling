@@ -53,7 +53,7 @@ export default async function Mieten(props: {
     supabase
       .from("tenancies")
       .select(
-        "id, unit_id, tenant_id, start_date, end_date, cold_rent, service_charge_advance, status"
+              "id, unit_id, tenant_id, start_date, end_date, cold_rent, service_charge_advance, status, soll_from"
       ),
     supabase.from("units").select("id, label, target_rent, property_id"),
     supabase.from("tenants").select("id, name"),
@@ -76,7 +76,8 @@ export default async function Mieten(props: {
   ) => {
     const first = `${y}-${String(m).padStart(2, "0")}-01`;
     const last = `${y}-${String(m).padStart(2, "0")}-31`;
-    if (t.start_date > last) return 0;
+        const ab = t.soll_from && t.soll_from > t.start_date ? t.soll_from : t.start_date;
+    if (ab > last) return 0;
     if (t.end_date && t.end_date < first) return 0;
 
     let cold = Number(t.cold_rent ?? 0);
