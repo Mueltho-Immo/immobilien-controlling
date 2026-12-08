@@ -20,7 +20,9 @@ export default async function Belege() {
 
   const { data: belege, error } = await supabase
     .from("documents")
-    .select("id, original_name, mime_type, size_bytes, status, created_at, storage_path")
+    .select(
+      "id, original_name, mime_type, size_bytes, status, created_at, storage_path, document_no"
+    )
     .order("created_at", { ascending: false });
 
   const links = new Map<string, string>();
@@ -73,6 +75,11 @@ export default async function Belege() {
                   <li key={b.id} className="py-3 flex justify-between gap-4">
                     <span>
                       <span className="block font-medium text-gray-900 break-all">
+                        {b.document_no && (
+                          <span className="mr-2 rounded bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-800">
+                            {b.document_no}
+                          </span>
+                        )}
                         {url ? (
                           <a href={url} target="_blank" className="underline">
                             {b.original_name}
