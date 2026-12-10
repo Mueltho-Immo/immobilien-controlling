@@ -4,14 +4,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-function euro(wert: number | null) {
-  if (wert === null || wert === undefined) return "–";
-  return wert.toLocaleString("de-DE", {
-    style: "currency",
-    currency: "EUR",
-  });
-}
-
 const kacheln = [
   { href: "/belege", titel: "Belege", text: "Hochladen, auslesen und buchen" },
   { href: "/kosten", titel: "Kosten", text: "Alle Buchungen im Überblick" },
@@ -36,7 +28,7 @@ export default async function Startseite() {
 
   const { data: immobilien, error } = await supabase
     .from("properties")
-    .select("id, name, city, purchase_price, current_value")
+    .select("id, name, city")
     .order("name");
 
   return (
@@ -107,9 +99,6 @@ export default async function Startseite() {
                       <span className="block text-sm text-gray-600">
                         {immo.city ?? "ohne Ort"}
                       </span>
-                    </span>
-                    <span className="text-sm text-gray-700">
-                      {euro(immo.current_value ?? immo.purchase_price)}
                     </span>
                   </Link>
                 </li>
