@@ -187,9 +187,21 @@ export default async function ImmobilieDetail(props: {
           )}
         </section>
 
-        <p className="text-sm text-gray-500">
-          Kosten, Mieten und Kennzahlen folgen im nächsten Schritt.
-        </p>
+                <section className="bg-white rounded-2xl shadow p-6">
+          <Link
+            href={`/immobilien/${immo.id}/zaehler`}
+            className="flex items-center justify-between"
+          >
+            <span>
+              <span className="block text-lg font-medium text-gray-900">Zähler</span>
+              <span className="block text-sm text-gray-600">
+                Strom, Wasser und Gas, Stände und Verteilung
+              </span>
+            </span>
+            <span className="text-gray-500">→</span>
+          </Link>
+        </section>
+
       </div>
     </main>
   );
